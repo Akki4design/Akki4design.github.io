@@ -1,83 +1,90 @@
 import React, { useState } from 'react';
-import { Compass, Layers, Sparkles, ShieldCheck, ArrowRight, CheckCircle2 } from 'lucide-react';
-import { BLUEPRINT_CAPABILITIES, COMPETITIVE_MATRIX, type BlueprintCapability } from '../data/blueprintData';
+import { ArrowRight } from 'lucide-react';
+import {
+  BLUEPRINT_CAPABILITIES,
+  COMPETITIVE_MATRIX,
+  type BlueprintCapability,
+} from '../data/blueprintData';
 
 interface BlueprintViewProps {
   onLaunchStudio: () => void;
 }
 
-type TierFilter = 'all' | BlueprintCapability['tier'];
+type TierFilter = 'all' | 'common' | 'uncommon' | 'futuristic';
 
 export const BlueprintView: React.FC<BlueprintViewProps> = ({ onLaunchStudio }) => {
   const [filter, setFilter] = useState<TierFilter>('all');
 
   const filtered =
-    filter === 'all' ? BLUEPRINT_CAPABILITIES : BLUEPRINT_CAPABILITIES.filter((c) => c.tier === filter);
+    filter === 'all'
+      ? BLUEPRINT_CAPABILITIES
+      : filter === 'uncommon'
+      ? BLUEPRINT_CAPABILITIES.filter(
+          (c) => c.tier === 'uncommon-td' || c.tier === 'uncommon-myth'
+        )
+      : BLUEPRINT_CAPABILITIES.filter((c) => c.tier === filter);
 
-  const tierBadge = (tier: BlueprintCapability['tier']) => {
-    switch (tier) {
-      case 'common':
-        return { label: 'Common · Table Stakes', cls: 'bg-[#1C2030] text-[#94A3B8] border-[#252A3D]' };
-      case 'uncommon-td':
-        return { label: 'Uncommon · Mill Edge', cls: 'bg-[#D4AF37]/15 text-[#D4AF37] border-[#D4AF37]/40' };
-      case 'uncommon-myth':
-        return { label: 'Uncommon · Brand Edge', cls: 'bg-violet-500/15 text-violet-300 border-violet-500/40' };
-      case 'futuristic':
-        return { label: 'Futuristic · AKKI Leap', cls: 'bg-[#22D3EE]/15 text-[#22D3EE] border-[#22D3EE]/40' };
-    }
+  const tierLabel = (tier: BlueprintCapability['tier']) => {
+    if (tier === 'common') return 'Common';
+    if (tier === 'uncommon-td') return 'Uncommon · Mill';
+    if (tier === 'uncommon-myth') return 'Uncommon · Brand';
+    return 'Futuristic';
   };
 
   return (
-    <div className="flex-1 overflow-y-auto bg-[#0A0B0F] p-6 lg:p-10">
-      <div className="max-w-6xl mx-auto space-y-10">
-        {/* Hero Header */}
-        <section className="rounded-2xl bg-gradient-to-br from-[#13161F] via-[#13161F] to-[#1A1F30] border border-[#252A3D] p-6 lg:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-          <div className="space-y-2.5 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-[#1C2030] border border-[#D4AF37]/35 text-[11px] font-mono text-[#D4AF37]">
-              <Compass className="w-3.5 h-3.5" />
-              AKKI COMPETITIVE ARCHITECTURE · BENCHMARKED DEC 2026
-            </div>
-            <h1 className="text-2xl lg:text-3xl font-bold text-[#F4F5F7] tracking-tight">
-              Bridging the Mill Press Floor &amp; the Fashion Brand Studio
-            </h1>
-            <p className="text-sm text-[#94A3B8] leading-relaxed">
-              Textile Designer AI owns industrial screen separation and Indian layout grammars; MYTH AI owns collection
-              planning, CAD flats, and campaign shoots. <strong className="text-[#F4F5F7]">AKKI</strong> unifies both
-              in one local-first dark React studio with real-time mill economics and zero-training IP privacy.
-            </p>
-          </div>
-          <button
-            onClick={onLaunchStudio}
-            className="shrink-0 flex items-center gap-2 px-5 py-3 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#0A0B0F] text-sm font-semibold shadow-[0_0_24px_rgba(212,175,55,0.25)] cursor-pointer"
-          >
-            Open Live Studio
-            <ArrowRight className="w-4 h-4" />
-          </button>
-        </section>
+    <div className="min-h-screen bg-[#08090C] text-[#F5F3EE]">
+      <div className="mx-auto max-w-[1200px] px-6 py-20 lg:px-10 lg:py-28">
+        {/* Editorial Header */}
+        <div className="border-b border-white/[0.08] pb-12">
+          <p className="font-mono text-[11px] tracking-[0.22em] text-[#D4AF37] uppercase">
+            Architectural Blueprint · Competitive Audit
+          </p>
+          <h1 className="mt-4 max-w-3xl font-serif text-4xl leading-[1.08] font-medium text-[#F5F3EE] sm:text-6xl">
+            Bridging industrial mill precision with luxury fashion editorial.
+          </h1>
+          <p className="mt-5 max-w-2xl text-sm leading-relaxed text-[#9EA3B0] sm:text-base">
+            A structured analysis of Common table stakes, Uncommon differentiators, and
+            Futuristic leaps across Textile Designer AI and MYTH AI—guiding AKKI’s
+            dark-studio roadmap.
+          </p>
+        </div>
 
-        {/* Competitive Matrix Table */}
-        <section className="space-y-3">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#D4AF37]">
-            <Layers className="w-4 h-4" />
-            Verified Competitive Matrix
+        {/* Competitive Matrix (Spacious Editorial Table) */}
+        <section className="mt-16">
+          <div className="flex items-baseline justify-between">
+            <h2 className="font-serif text-3xl font-medium text-[#F5F3EE]">
+              Competitive Matrix
+            </h2>
+            <span className="font-mono text-[10px] tracking-[0.18em] text-[#7D8290] uppercase">
+              Verified Feature Audit
+            </span>
           </div>
-          <div className="overflow-x-auto rounded-2xl border border-[#252A3D] bg-[#13161F]">
-            <table className="w-full text-left border-collapse text-xs">
+
+          <div className="mt-8 overflow-x-auto border-y border-white/[0.08]">
+            <table className="w-full min-w-[720px] border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-[#252A3D] bg-[#1C2030]/60 text-[11px] font-mono uppercase text-[#94A3B8]">
-                  <th className="p-3.5">Dimension</th>
-                  <th className="p-3.5">Textile Designer AI</th>
-                  <th className="p-3.5">MYTH AI (5.0)</th>
-                  <th className="p-3.5 text-[#D4AF37]">AKKI Studio</th>
+                <tr className="border-b border-white/[0.08] font-mono text-[10px] tracking-[0.18em] text-[#7D8290] uppercase">
+                  <th className="py-4 pr-6 font-medium">Dimension</th>
+                  <th className="py-4 pr-6 font-medium">Textile Designer AI</th>
+                  <th className="py-4 pr-6 font-medium">MYTH AI</th>
+                  <th className="py-4 font-medium text-[#D4AF37]">AKKI Studio</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#252A3D]">
+              <tbody className="divide-y divide-white/[0.06]">
                 {COMPETITIVE_MATRIX.map((row) => (
-                  <tr key={row.dimension} className="hover:bg-[#1C2030]/35">
-                    <td className="p-3.5 font-semibold text-[#F4F5F7] whitespace-nowrap">{row.dimension}</td>
-                    <td className="p-3.5 text-[#94A3B8]">{row.td}</td>
-                    <td className="p-3.5 text-[#94A3B8]">{row.myth}</td>
-                    <td className="p-3.5 text-[#F4F5F7] font-medium">{row.akki}</td>
+                  <tr key={row.dimension} className="align-top">
+                    <td className="py-5 pr-6 font-medium text-[#F5F3EE]">
+                      {row.dimension}
+                    </td>
+                    <td className="py-5 pr-6 leading-relaxed text-[#8E93A0]">
+                      {row.td}
+                    </td>
+                    <td className="py-5 pr-6 leading-relaxed text-[#8E93A0]">
+                      {row.myth}
+                    </td>
+                    <td className="py-5 leading-relaxed text-[#E8CF82]">
+                      {row.akki}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -85,88 +92,97 @@ export const BlueprintView: React.FC<BlueprintViewProps> = ({ onLaunchStudio }) 
           </div>
         </section>
 
-        {/* Common / Uncommon / Futuristic Capability Explorer */}
-        <section className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#22D3EE]">
-              <Sparkles className="w-4 h-4" />
-              Common · Uncommon · Futuristic Capability Matrix
+        {/* Common / Uncommon / Futuristic Capability Index */}
+        <section className="mt-20">
+          <div className="flex flex-col justify-between gap-6 border-b border-white/[0.08] pb-8 md:flex-row md:items-end">
+            <div>
+              <h2 className="font-serif text-3xl font-medium text-[#F5F3EE]">
+                Capability Index
+              </h2>
+              <p className="mt-2 text-xs text-[#8E93A0]">
+                Filter by strategic tier to inspect what ships live today vs. Phase 2–3.
+              </p>
             </div>
-            <div className="flex flex-wrap items-center gap-1.5">
+
+            <div className="flex flex-wrap gap-1.5 rounded-full border border-white/[0.09] bg-white/[0.02] p-1">
               {(
                 [
-                  ['all', 'All (17)'],
-                  ['common', 'Common'],
-                  ['uncommon-td', 'Uncommon · Mill'],
-                  ['uncommon-myth', 'Uncommon · Brand'],
-                  ['futuristic', 'Futuristic · AKKI'],
-                ] as const
-              ).map(([id, label]) => (
+                  { id: 'all', label: 'All' },
+                  { id: 'common', label: 'Common' },
+                  { id: 'uncommon', label: 'Uncommon' },
+                  { id: 'futuristic', label: 'Futuristic' },
+                ] as Array<{ id: TierFilter; label: string }>
+              ).map((t) => (
                 <button
-                  key={id}
-                  onClick={() => setFilter(id)}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${
-                    filter === id
-                      ? 'bg-[#1C2030] border-[#D4AF37] text-[#F4F5F7]'
-                      : 'bg-[#13161F] border-[#252A3D] text-[#94A3B8] hover:text-[#F4F5F7]'
+                  key={t.id}
+                  type="button"
+                  onClick={() => setFilter(t.id)}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                    filter === t.id
+                      ? 'bg-[#F5F3EE] text-[#08090C]'
+                      : 'text-[#8E93A0] hover:text-[#F5F3EE]'
                   }`}
                 >
-                  {label}
+                  {t.label}
                 </button>
               ))}
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {filtered.map((item) => {
-              const badge = tierBadge(item.tier);
-              const isLive = item.phase === 'Phase 1 (Live)';
-              return (
-                <div
-                  key={item.id}
-                  className="rounded-2xl bg-[#13161F] border border-[#252A3D] p-5 flex flex-col justify-between gap-3"
-                >
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className={`text-[10px] font-mono px-2 py-0.5 rounded-md border ${badge.cls}`}>
-                        {badge.label}
-                      </span>
-                      <span
-                        className={`text-[10px] font-mono flex items-center gap-1 ${
-                          isLive ? 'text-emerald-400' : 'text-[#94A3B8]'
-                        }`}
-                      >
-                        {isLive && <CheckCircle2 className="w-3 h-3" />}
-                        {item.phase}
-                      </span>
-                    </div>
-                    <h3 className="text-sm font-semibold text-[#F4F5F7]">{item.title}</h3>
-                    <p className="text-xs text-[#94A3B8]">
-                      <span className="text-[#64748B] font-mono uppercase text-[10px] mr-1">Benchmark:</span>
-                      {item.benchmark}
-                    </p>
-                  </div>
-                  <div className="pt-2.5 border-t border-[#252A3D] text-xs text-[#F4F5F7]">
-                    <span className="text-[#D4AF37] font-mono uppercase text-[10px] mr-1.5">AKKI Edge:</span>
-                    {item.akkiEdge}
-                  </div>
+          <div className="mt-8 divide-y divide-white/[0.07]">
+            {filtered.map((cap, idx) => (
+              <div
+                key={cap.id}
+                className="grid grid-cols-1 gap-4 py-6 md:grid-cols-12 md:items-baseline"
+              >
+                <div className="flex items-baseline gap-4 md:col-span-4">
+                  <span className="font-mono text-[10px] text-[#6F7482]">
+                    {String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="font-serif text-xl font-medium text-[#F5F3EE]">
+                    {cap.title}
+                  </h3>
                 </div>
-              );
-            })}
+                <div className="space-y-1.5 md:col-span-6">
+                  <p className="text-xs leading-relaxed text-[#D8D5CE]">
+                    {cap.akkiEdge}
+                  </p>
+                  <p className="text-[11px] leading-relaxed text-[#7D8290]">
+                    Benchmark: {cap.benchmark}
+                  </p>
+                </div>
+                <div className="flex flex-col items-start gap-1 md:col-span-2 md:items-end">
+                  <span className="font-mono text-[10px] tracking-[0.14em] text-[#D4AF37] uppercase">
+                    {tierLabel(cap.tier)}
+                  </span>
+                  <span className="font-mono text-[10px] text-[#8E93A0]">
+                    {cap.phase}
+                  </span>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* Footer IP & Architecture Note */}
-        <footer className="rounded-2xl bg-[#13161F] border border-[#252A3D] p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#94A3B8]">
-          <div className="flex items-center gap-2.5">
-            <ShieldCheck className="w-5 h-5 text-[#22D3EE] shrink-0" />
-            <span>
-              Full research blueprint archived in <code className="font-mono text-[#F4F5F7]">docs/AKKI_BLUEPRINT.md</code>{' '}
-              · Deployed on GitHub Pages at <span className="font-mono text-[#D4AF37]">akki4design.github.io</span>.
-            </span>
+        {/* Bottom Launch Bar */}
+        <div className="mt-20 flex flex-col items-start justify-between gap-6 border-t border-white/[0.08] pt-10 sm:flex-row sm:items-center">
+          <div>
+            <div className="font-serif text-2xl text-[#F5F3EE]">
+              Experience Phase 1 live in your browser.
+            </div>
+            <p className="mt-1 text-xs text-[#8E93A0]">
+              Real textile prints, K-means screen separation, colorways, and editorial staging.
+            </p>
           </div>
-          <span className="font-mono text-[11px] text-[#64748B]">AI VERSE STUDIOS · 2026</span>
-        </footer>
+          <button
+            type="button"
+            onClick={onLaunchStudio}
+            className="inline-flex items-center gap-2 rounded-full bg-[#D4AF37] px-6 py-3 text-xs font-semibold tracking-[0.12em] text-[#08090C] uppercase transition-colors hover:bg-[#E4C257]"
+          >
+            Open Live Studio
+            <ArrowRight className="h-4 w-4" />
+          </button>
+        </div>
       </div>
     </div>
   );

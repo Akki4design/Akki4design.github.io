@@ -1,10 +1,10 @@
-export type AppMode = 'studio' | 'blueprint';
+export type AppMode = 'showcase' | 'studio' | 'blueprint';
 
 export type StudioTool = 'repeat' | 'screens' | 'colorway' | 'mockup' | 'spec';
 
 export type RepeatMode = 'block' | 'half-drop' | 'half-brick' | 'mirror' | 'step-third';
 
-export type MockupProduct = 'saree' | 'kurta' | 'shirt' | 'cushion' | 'rug';
+export type MockupProduct = 'saree' | 'trench' | 'homeware' | 'drape';
 
 export type FabricFinish = 'silk' | 'cotton' | 'linen' | 'jacquard';
 
@@ -15,6 +15,7 @@ export interface PatternItem {
   origin: 'built-in' | 'uploaded' | 'ai-generated' | 'synthesized';
   canvas: HTMLCanvasElement;
   thumbnailUrl: string;
+  imageUrl?: string;
   prompt?: string;
 }
 

@@ -1,116 +1,115 @@
-import React, { useRef } from 'react';
-import { Upload, Sparkles, Download, Layers, Compass } from 'lucide-react';
+import React from 'react';
+import { ArrowRight, Sparkles, Upload } from 'lucide-react';
 import type { AppMode } from '../types';
 
 interface TopNavProps {
   mode: AppMode;
-  onModeChange: (m: AppMode) => void;
+  onModeChange: (mode: AppMode) => void;
+  onOpenAI: () => void;
   onUploadFile: (file: File) => void;
-  onOpenAIModal: () => void;
-  onQuickExport: () => void;
-  activePatternName: string;
 }
 
 export const TopNav: React.FC<TopNavProps> = ({
   mode,
   onModeChange,
+  onOpenAI,
   onUploadFile,
-  onOpenAIModal,
-  onQuickExport,
-  activePatternName,
 }) => {
-  const fileRef = useRef<HTMLInputElement>(null);
+  const fileInputRef = React.useRef<HTMLInputElement>(null);
 
   return (
-    <header className="h-14 shrink-0 bg-[#13161F] border-b border-[#252A3D] px-4 flex items-center justify-between gap-3 z-20">
-      {/* Left: Brand Wordmark + Mode Switcher */}
-      <div className="flex items-center gap-5 min-w-0">
-        <div className="flex items-center gap-2.5 select-none">
-          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#D4AF37] to-[#8C6A14] flex items-center justify-center shadow-[0_0_16px_rgba(212,175,55,0.25)]">
-            <span className="font-serif font-bold text-[#0A0B0F] text-lg leading-none">A</span>
-          </div>
-          <div className="leading-tight">
-            <div className="flex items-baseline gap-2">
-              <span className="font-serif text-xl font-bold tracking-[0.14em] text-[#F4F5F7]">AKKI</span>
-              <span className="hidden sm:inline-block text-[10px] font-mono uppercase tracking-widest px-1.5 py-0.5 rounded bg-[#1C2030] text-[#D4AF37] border border-[#D4AF37]/30">
-                Studio v1
-              </span>
-            </div>
-            <p className="hidden md:block text-[10px] text-[#94A3B8] tracking-wide">
-              AI Textile &amp; Fashion Design Engine
-            </p>
-          </div>
-        </div>
+    <header className="sticky top-0 z-40 h-16 border-b border-white/[0.08] bg-[#08090C]/80 backdrop-blur-xl">
+      <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between px-6 lg:px-10">
+        {/* Left: Editorial Wordmark */}
+        <button
+          type="button"
+          onClick={() => onModeChange('showcase')}
+          className="group flex items-baseline gap-3 text-left focus:outline-none"
+        >
+          <span className="font-serif text-[26px] font-semibold tracking-[0.22em] text-[#F5F3EE] transition-colors group-hover:text-[#D4AF37]">
+            AKKI
+          </span>
+          <span className="hidden text-[10px] font-medium tracking-[0.24em] text-[#8E93A0] uppercase sm:inline">
+            TEXTILE AI STUDIO
+          </span>
+        </button>
 
-        {/* Mode Switcher */}
-        <nav className="flex items-center bg-[#0A0B0F] p-1 rounded-lg border border-[#252A3D]">
-          <button
-            onClick={() => onModeChange('studio')}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
-              mode === 'studio'
-                ? 'bg-[#1C2030] text-[#F4F5F7] shadow-sm border border-[#D4AF37]/40'
-                : 'text-[#94A3B8] hover:text-[#F4F5F7]'
-            }`}
-          >
-            <Layers className="w-3.5 h-3.5 text-[#D4AF37]" />
-            Studio
-          </button>
-          <button
-            onClick={() => onModeChange('blueprint')}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
-              mode === 'blueprint'
-                ? 'bg-[#1C2030] text-[#F4F5F7] shadow-sm border border-[#22D3EE]/40'
-                : 'text-[#94A3B8] hover:text-[#F4F5F7]'
-            }`}
-          >
-            <Compass className="w-3.5 h-3.5 text-[#22D3EE]" />
-            Blueprint
-          </button>
+        {/* Center: Minimal Pill Navigation */}
+        <nav
+          aria-label="Primary"
+          className="flex items-center gap-1 rounded-full border border-white/[0.09] bg-white/[0.03] p-1"
+        >
+          {(
+            [
+              { id: 'showcase', label: 'Showcase' },
+              { id: 'studio', label: 'Live Studio' },
+              { id: 'blueprint', label: 'Blueprint' },
+            ] as Array<{ id: AppMode; label: string }>
+          ).map((item) => {
+            const active = mode === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onModeChange(item.id)}
+                className={`rounded-full px-4 py-1.5 text-xs font-medium tracking-wide transition-all ${
+                  active
+                    ? 'bg-[#F5F3EE] text-[#08090C] shadow-sm'
+                    : 'text-[#A0A5B1] hover:text-[#F5F3EE]'
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          })}
         </nav>
 
-        <div className="hidden xl:flex items-center gap-2 text-xs text-[#94A3B8] truncate">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE]" />
-          <span className="truncate font-mono text-[11px]">ACTIVE: {activePatternName}</span>
+        {/* Right: Context-aware Action */}
+        <div className="flex items-center gap-2.5">
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              if (f) {
+                onUploadFile(f);
+                e.target.value = '';
+              }
+            }}
+          />
+
+          {mode === 'studio' ? (
+            <>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="hidden items-center gap-1.5 rounded-full border border-white/[0.12] bg-white/[0.03] px-3.5 py-1.5 text-xs font-medium text-[#E5E2DC] transition-colors hover:border-white/25 hover:bg-white/[0.07] sm:flex"
+              >
+                <Upload className="h-3.5 w-3.5 text-[#D4AF37]" />
+                Upload Print
+              </button>
+              <button
+                type="button"
+                onClick={onOpenAI}
+                className="flex items-center gap-1.5 rounded-full bg-[#D4AF37] px-4 py-1.5 text-xs font-semibold text-[#08090C] transition-all hover:bg-[#E1BE4E]"
+              >
+                <Sparkles className="h-3.5 w-3.5" />
+                AI Generate
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={() => onModeChange('studio')}
+              className="flex items-center gap-1.5 rounded-full bg-[#D4AF37] px-4 py-1.5 text-xs font-semibold tracking-wide text-[#08090C] transition-all hover:bg-[#E1BE4E]"
+            >
+              Open Studio
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          )}
         </div>
-      </div>
-
-      {/* Right: Studio Actions */}
-      <div className="flex items-center gap-2">
-        <input
-          ref={fileRef}
-          type="file"
-          accept="image/png,image/jpeg,image/webp"
-          className="hidden"
-          onChange={(e) => {
-            const f = e.target.files?.[0];
-            if (f) onUploadFile(f);
-            e.target.value = '';
-          }}
-        />
-        <button
-          onClick={() => fileRef.current?.click()}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#1C2030] hover:bg-[#252B40] text-[#F4F5F7] border border-[#252A3D] transition-colors cursor-pointer"
-          title="Upload any PNG, JPG, or WebP fabric/motif"
-        >
-          <Upload className="w-3.5 h-3.5 text-[#94A3B8]" />
-          <span className="hidden sm:inline">Upload Fabric</span>
-        </button>
-
-        <button
-          onClick={onOpenAIModal}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#1C2030] hover:bg-[#252B40] text-[#22D3EE] border border-[#22D3EE]/35 transition-colors cursor-pointer"
-        >
-          <Sparkles className="w-3.5 h-3.5" />
-          <span className="hidden sm:inline">AI Generate</span>
-        </button>
-
-        <button
-          onClick={onQuickExport}
-          className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#D4AF37] hover:bg-[#E2BF4E] text-[#0A0B0F] transition-colors shadow-[0_0_16px_rgba(212,175,55,0.2)] cursor-pointer"
-        >
-          <Download className="w-3.5 h-3.5" />
-          <span>Export Pack</span>
-        </button>
       </div>
     </header>
   );
